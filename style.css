@@ -15,16 +15,18 @@ body {
 }
 
 /* -------------------- */
-/* コンテナ */
+/* コンテナ全体 */
 /* -------------------- */
 .container {
-   width: 92%;
+  width: 92%;
   max-width: 520px;
   margin: 0 auto;
   text-align: center;
   font-family: 'Noto Sans JP', sans-serif;
+  
+  /* ★ ここにクレジットが隠れないための下余白を追加！ */
+  padding-bottom: 80px; 
 }
-
 /* タイトル */
 .title {
   font-size: 42px;
@@ -128,9 +130,13 @@ select {
   transition: opacity 0.8s ease-in-out;
 }
 
-.card-img,
+.card-img {
+  opacity: 0; /* 画像は最初は透明でOK */
+}
+
 .result {
-  opacity: 0; /* 初期は透明 */}
+  /* resultのほうの opacity: 0 は消してあげる！ */
+}
 
 
 #redo-btn {
