@@ -6,30 +6,36 @@
   <title>タロット1枚引き</title>
   <link rel="stylesheet" href="style.css" />
 </head>
-<body>
-
-<!-- ▼ 鍵認証スクリプト ▼ -->
+<!-- ▼ ここからコピー ▼ -->
 <script>
   (function() {
-    const SECRET_KEY = "aiharuka"; 
+    // 1. ここに好きな合言葉（鍵）を設定してください
+    const SECRET_KEY = "Project: STELLA"; 
+
+    // 2. あなたのnote記事のURL（鍵なしでアクセスされた時の案内先）
     const NOTE_URL = "https://note.com/preview/n8625c6fe1bef?prev_access_key=c1b36814d50bff01b665e0bb74a71432"; 
 
     const STORAGE_KEY = "app_unlocked_status";
     const urlParams = new URLSearchParams(window.location.search);
     const keyParam = urlParams.get("key");
 
+    // URLに正しい鍵がついているかチェック
     if (keyParam === SECRET_KEY) {
+      // 正しければブラウザに「認証済み」を記憶させる
       localStorage.setItem(STORAGE_KEY, SECRET_KEY);
+      // URLの末尾の「?key=...」を消してスッキリさせる（スクショ対策）
       window.history.replaceState({}, document.title, window.location.pathname);
     }
 
+    // ブラウザに正しい鍵が記憶されているかチェック
     const savedKey = localStorage.getItem(STORAGE_KEY);
     if (savedKey !== SECRET_KEY) {
+      // 鍵がない場合は画面を書き換えてブロックする
       document.addEventListener("DOMContentLoaded", function() {
         document.body.innerHTML = `
-          <div style="text-align: center; padding: 50px 20px; font-family: sans-serif; line-height: 1.6; background: #0f172a; color: #fff; min-height: 100vh; box-sizing: border-box;">
+          <div style="text-align: center; padding: 50px 20px; font-family: sans-serif; line-height: 1.6;">
             <h2>🔒 このアプリはnote購入者専用です</h2>
-            <p style="color: #94a3b8;">noteの有料記事内に記載されている専用リンクからアクセスしてください。</p>
+            <p>noteの有料記事内に記載されている専用リンクからアクセスしてください。</p>
             <a href="${NOTE_URL}" style="display: inline-block; margin-top: 20px; padding: 12px 24px; background: #2cb696; color: #fff; text-decoration: none; border-radius: 6px; font-weight: bold;">
               noteの記事ページへ戻る
             </a>
@@ -39,6 +45,12 @@
     }
   })();
 </script>
+<!-- ▲ ここまでコピー ▲ -->
+
+
+
+<body>
+
 
   <div class="container">
     <h1 class="title">🔮 Tarot Reading</h1>
@@ -72,19 +84,37 @@
 
   </div><!-- .container 閉じる -->
 
-  <!-- クレジット表記（一番手前にしっかり表示させる） -->
-  <div style="position: fixed; bottom: 0; left: 0; width: 100%; text-align: center; font-size: 11px; color: #ffeb3b; background: rgba(15,23,42,0.9); padding: 6px 0; z-index: 99999; border-top: 1px solid rgba(255,255,255,0.1);">
-    © 2026 AI専属占い師ハルカ / note購入者専用アプリ
-  </div>
 
-  <!-- 鍵が一致している時だけ script.js を読み込む -->
-  <script>
-    if (localStorage.getItem("app_unlocked_status") === "aiharuka") {
-      const s = document.createElement("script");
-      s.src = "script.js";
-      document.body.appendChild(s);
-    }
-  </script>
+// 鍵が正しい時だけ script.js を読み込む
+  if (localStorage.getItem("app_unlocked_status") === "Project: STELLA") { // ←ここも設定した鍵と同じにする
+    const s = document.createElement("script");
+    s.src = "script.js";
+    document.body.appendChild(s);
+  }
+
+
+    </script>
+
+<!-- ▼ クレジット＆ライセンス表記（画面最下部に固定） ▼ -->
+<div style="
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  font-size: 11px;
+  line-height: 1.4;
+  color: #ffeb3b;
+  background: rgba(15, 23, 42, 0.92);
+  padding: 6px 10px calc(6px + env(safe-area-inset-bottom));
+  z-index: 99999;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  box-sizing: border-box;
+  pointer-events: none;
+">
+  <span>© 2026 Project: STELLA. All Rights Reserved. </span>
+  <span style="opacity: 0.5; margin: 0 6px;">|</span>
+
 
 </body>
 </html>
